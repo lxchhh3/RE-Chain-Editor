@@ -1830,8 +1830,8 @@ def setChainGroupData(ChainGroupData,targetObject,isChain2 = False):
 
 class chainNodePropertyGroup(bpy.types.PropertyGroup):
 	angleLimitRad: FloatProperty(
-		name = "Angle Limit Radius",
-		description = "The amount the node is allowed to rotate from it's angle limit direction",
+		name = "Angle Limit (full cone angle)",
+		description = "The cone's FULL opening angle: the node may swing half of it off the limit direction (20 degrees = +-10). 0, or more than 360 degrees, turns the limit off (DimFork 84f00d5; Blender-MHWilds lesson #57)",
 		default = 0.0,
 		soft_min=0.0,
 		soft_max=180.0,
