@@ -371,6 +371,7 @@ class OBJECT_PT_ChainSettingsPanel(Panel):
 		col2.prop(re_chain_chainsettings, "motionForce")
 		if isChain2:
 			col2.prop(re_chain_chainsettings, "motionForceCalcType")
+			col2.prop(re_chain_chainsettings, "elasticLimit")
 		row = col2.row()
 		row.prop(re_chain_chainsettings, "groupDefaultAttr")
 		row.operator("re_chain.set_attr_flags",icon='DOWNARROW_HLT', text="")

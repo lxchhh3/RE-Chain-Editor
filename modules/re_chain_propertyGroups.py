@@ -1447,6 +1447,11 @@ class chainSettingsPropertyGroup(bpy.types.PropertyGroup):
 				("2", "WindDelayType_Manual", ""),
 			  ]
 		)
+	elasticLimit: FloatProperty(
+		name = "Elastic Limit",
+		description = "Settings +176 (MH Wilds; v14 wrote it as Motion Force Calc Type): the stretch cap for segments whose Coefficient Of Elasticity leaves them soft (read from the exe by Physics_Sim). 0 in every vanilla file",
+		default = 0.0,
+		)
 	motionForceCalcType: EnumProperty(
 		name="Motion Force Calculation Type (chain2)",
 		description="*This value might not be motion force calc type\nVersion 9 and above",
@@ -1485,6 +1490,7 @@ def getChainSettings(ChainSettingsData,targetObject,isChain2 = False):
 		targetObject.re_chain_chainsettings.muzzleVelocity = (ChainSettingsData.muzzleVelocityX,ChainSettingsData.muzzleVelocityY,ChainSettingsData.muzzleVelocityZ)
 	else:
 		targetObject.re_chain_chainsettings.motionForceCalcType = str(ChainSettingsData.motionForceCalcType)
+		targetObject.re_chain_chainsettings.elasticLimit = getattr(ChainSettingsData,"elasticLimit",0.0)
 		targetObject.re_chain_chainsettings.unknQuaternion = (ChainSettingsData.subDataUnkn0,ChainSettingsData.subDataUnkn1,ChainSettingsData.subDataUnkn2,ChainSettingsData.subDataUnkn3)
 		targetObject.re_chain_chainsettings.unknPos = (ChainSettingsData.subDataUnkn4,ChainSettingsData.subDataUnkn5,ChainSettingsData.subDataUnkn6)
 		for subData in ChainSettingsData.subDataList:
@@ -1542,6 +1548,7 @@ def setChainSettingsData(ChainSettingsData,targetObject,isChain2 = False):
 		ChainSettingsData.shootingElasticLimitRate = targetObject.re_chain_chainsettings.shootingElasticLimitRate 
 	else:
 		ChainSettingsData.motionForceCalcType = int(targetObject.re_chain_chainsettings.motionForceCalcType)
+		ChainSettingsData.elasticLimit = targetObject.re_chain_chainsettings.elasticLimit
 		ChainSettingsData.subDataUnkn0 = targetObject.re_chain_chainsettings.unknQuaternion[0]
 		ChainSettingsData.subDataUnkn1 = targetObject.re_chain_chainsettings.unknQuaternion[1]
 		ChainSettingsData.subDataUnkn2 = targetObject.re_chain_chainsettings.unknQuaternion[2]
