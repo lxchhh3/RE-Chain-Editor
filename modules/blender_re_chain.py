@@ -1551,6 +1551,18 @@ def exportChainFile(filepath,options, version, isChain2 = False):
 			chainGroup.nodeCount = len(chainGroup.nodeList)
 			newChainFile.ChainGroupList.append(chainGroup)
 
+		if isChain2 and newChainFile.ChainGroupList:
+			#A group whose Exe Order is above the header's Last Exe Order never steps in game (DimFork c5f4e54).
+			#Both are rotationOrder here: the header's Last Exe Order and each group's Exe Order.
+			maxExeOrder = max(int(group.rotationOrder) for group in newChainFile.ChainGroupList)
+			if maxExeOrder > int(newChainFile.Header.rotationOrder):
+				print(textColors.WARNING + f"Last Exe Order raised from {newChainFile.Header.rotationOrder} to {maxExeOrder}, the highest group Exe Order; groups above it would not move" + textColors.ENDC)
+				newChainFile.Header.rotationOrder = maxExeOrder
+				try:
+					headerObj.re_chain_header.rotationOrder = str(maxExeOrder)
+				except TypeError:
+					pass#the header's enum has no such item: the file carries it, the scene keeps its value
+
 		fixTaperedCapsules(chainCollisionObjList,version,isChain2)
 		
 		for chainCollisionObj in chainCollisionObjList:
